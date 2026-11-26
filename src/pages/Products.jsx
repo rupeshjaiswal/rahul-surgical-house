@@ -43,7 +43,7 @@ function getProductImage(category = "") {
 
 // Enter the shop's Nepal WhatsApp number using digits only.
 // Example: 97798XXXXXXXX
-const WHATSAPP_NUMBER = "";
+const WHATSAPP_NUMBER = "+977 9845857471";
 
 function WhatsAppIcon({ size = 21 }) {
   return (

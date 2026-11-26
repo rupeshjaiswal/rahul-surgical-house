@@ -15,7 +15,7 @@ export default function Header() {
 
   // Add your WhatsApp number with Nepal's country code.
   // Example: 97798XXXXXXXX
-  const whatsappNumber = "";
+  const whatsappNumber = "+977 9845857471";
 
   const whatsappUrl = whatsappNumber
     ? `https://wa.me/${whatsappNumber.replace(/\D/g, "")}`

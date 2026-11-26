@@ -19,8 +19,8 @@ import {
 import { FaWhatsapp } from "react-icons/fa";
 import "./Contact.css";
 
-const WHATSAPP_NUMBER = ""; // Add your number, e.g. 9779812345678
-const PHONE_NUMBER = "+977 98XXXXXXXX";
+const WHATSAPP_NUMBER = "+977 9845857471"; // Add your number, e.g. 9779812345678
+const PHONE_NUMBER = "+977 9845857471";
 const EMAIL_ADDRESS = "info@rahulsurgicalhouse.com";
 
 const whatsappLink = (

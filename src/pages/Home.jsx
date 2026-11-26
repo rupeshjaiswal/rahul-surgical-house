@@ -15,6 +15,24 @@ import {
 import { FaWhatsapp } from "react-icons/fa";
 import "./HomeStyles.css";
 
+// ==========================================
+// WHATSAPP CONFIGURATION
+// Update the number here whenever required.
+// ==========================================
+const WHATSAPP_NUMBER = "+977 9845857471";
+
+const WHATSAPP_MESSAGE =
+  "Hello Rahul Surgical House, I would like to enquire about your products.";
+
+const getWhatsAppUrl = (message = WHATSAPP_MESSAGE) => {
+  const number = WHATSAPP_NUMBER.replace(/\D/g, "");
+
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+};
+
+// ==========================================
+// HERO FEATURES
+// ==========================================
 const features = [
   { icon: ShieldCheck, title: "100% Genuine", subtitle: "Products" },
   { icon: Truck, title: "Fast & Safe", subtitle: "Delivery" },
@@ -22,6 +40,9 @@ const features = [
   { icon: Headset, title: "Dedicated", subtitle: "Support Team" },
 ];
 
+// ==========================================
+// TRUST POINTS
+// ==========================================
 const trustPoints = [
   { icon: BadgeCheck, title: "Trusted by", subtitle: "Hospitals & Clinics" },
   { icon: UsersRound, title: "13+", subtitle: "Product Categories" },
@@ -29,6 +50,9 @@ const trustPoints = [
   { icon: Headset, title: "24/7", subtitle: "Customer Support" },
 ];
 
+// ==========================================
+// FEATURED PRODUCT CARDS
+// ==========================================
 const productCards = [
   {
     title: "Surgical Instruments",
@@ -50,18 +74,12 @@ const productCards = [
   },
 ];
 
+// ==========================================
+// HOME COMPONENT
+// ==========================================
 export default function Home() {
-  // Add your real WhatsApp number with Nepal country code.
-  // Example: 97798XXXXXXXX — digits only.
-  const whatsappNumber = "";
-
-  const whatsappMessage = encodeURIComponent(
-    "Hello Rahul Surgical House, I would like to enquire about your products."
-  );
-
-  const whatsappUrl = whatsappNumber
-    ? `https://wa.me/${whatsappNumber.replace(/\D/g, "")}?text=${whatsappMessage}`
-    : "/contact";
+  // Shared WhatsApp URL for every WhatsApp button.
+  const whatsappUrl = getWhatsAppUrl();
 
   return (
     <main className="home-page">
@@ -143,11 +161,12 @@ export default function Home() {
               Browse Products <ArrowRight size={19} />
             </Link>
 
+            {/* WHATSAPP BUTTON */}
             <a
               className="home-whatsapp-button"
               href={whatsappUrl}
-              target={whatsappNumber ? "_blank" : undefined}
-              rel={whatsappNumber ? "noreferrer" : undefined}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <FaWhatsapp size={22} />
               Chat on WhatsApp

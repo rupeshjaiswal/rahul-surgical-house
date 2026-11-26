@@ -64,7 +64,7 @@ const audiences = [
 export default function About() {
   // Enter your Nepal WhatsApp number using digits only.
   // Example format: 97798XXXXXXXX
-  const whatsappNumber = "";
+  const whatsappNumber = "+977 9845857471";
 
   const whatsappMessage =
     "Hello Rahul Surgical House, I would like to inquire about your products and availability.";
