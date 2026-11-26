@@ -4,7 +4,7 @@ A modern, responsive surgical and medical equipment website designed to make qua
 
 ## 🌐 Live Website
 
-**Live Demo:** [Rahul Surgical House](https://rahul-surgical-house-rjdo506ak-rupeshjaiswals-projects.vercel.app/)
+**Live Demo:** [Rahul Surgical House](https://rahul-surgical-house-silk.vercel.app/)
 
 ## 📌 About the Project
 
