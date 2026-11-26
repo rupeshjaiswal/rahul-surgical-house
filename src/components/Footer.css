@@ -1,0 +1,495 @@
+
+/* ===========================
+   RAHUL SURGICAL HOUSE FOOTER
+=========================== */
+
+.shop-footer {
+  width: 100%;
+  margin-top: 0;
+  color: #e8f1ff;
+  background: linear-gradient(
+    115deg,
+    #0c203b 0%,
+    #102a4d 52%,
+    #0b203b 100%
+  );
+  font-family: inherit;
+  overflow: hidden;
+}
+
+.shop-footer *,
+.shop-footer *::before,
+.shop-footer *::after {
+  box-sizing: border-box;
+}
+
+/* MAIN FOOTER */
+
+.shop-footer-main {
+  width: min(92%, 1280px);
+  min-height: 135px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 0.85fr;
+  align-items: center;
+  padding: 17px 0;
+  gap: 0;
+}
+
+/* BRAND COLUMN */
+
+.footer-brand-column {
+  min-width: 0;
+  min-height: 70px;
+  padding-right: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #fff;
+  text-decoration: none;
+  max-width: 100%;
+}
+
+.footer-brand-icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #168cff, #0073f5);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 119, 255, 0.16);
+}
+
+.footer-brand-icon svg {
+  width: 27px;
+  height: 27px;
+}
+
+.footer-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.footer-brand-name {
+  color: #fff;
+  font-size: clamp(15px, 1.2vw, 21px);
+  font-weight: 850;
+  line-height: 1.1;
+  letter-spacing: -0.6px;
+  white-space: nowrap;
+}
+
+.footer-brand-name > span {
+  color: #2995ff;
+}
+
+.footer-brand-tagline {
+  color: #a9bdd9;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.25px;
+  white-space: nowrap;
+}
+
+/* SOCIAL ICONS */
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding-left: 46px;
+}
+
+.footer-social-icon {
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.footer-social-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.footer-social-icon:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.footer-facebook {
+  background: #1877f2;
+}
+
+.footer-instagram {
+  background: linear-gradient(
+    45deg,
+    #feda75,
+    #fa7e1e,
+    #d62976,
+    #962fbf,
+    #4f5bd5
+  );
+}
+
+.footer-youtube {
+  background: #f00000;
+}
+
+.footer-linkedin {
+  background: #087bb8;
+}
+
+/* QUICK LINKS */
+
+.footer-links-column {
+  min-width: 0;
+  min-height: 70px;
+  padding: 4px 24px;
+  border-left: 1px solid rgba(184, 209, 241, 0.22);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.footer-links-column h3,
+.footer-location-column h3 {
+  margin: 0 0 13px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.footer-quick-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 0;
+  white-space: nowrap;
+}
+
+.footer-link-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.footer-link-item a {
+  color: #b9cbe3;
+  font-size: 11px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-link-item a:hover {
+  color: #39a0ff;
+}
+
+.footer-link-divider {
+  color: #a7bbd4;
+  font-size: 13px;
+  font-weight: 300;
+}
+
+/* LOCATION */
+
+.footer-location-column {
+  min-width: 0;
+  min-height: 70px;
+  padding: 4px 0 4px 24px;
+  border-left: 1px solid rgba(184, 209, 241, 0.16);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.footer-location-column h3 {
+  margin-bottom: 13px;
+}
+
+.footer-location-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  color: #b9cbe3;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-location-link svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: #2495ff;
+}
+
+.footer-location-link:hover {
+  color: #fff;
+}
+
+/* BOTTOM BAR */
+
+.shop-footer-bottom {
+  min-height: 40px;
+  padding: 8px max(4%, calc((100% - 1280px) / 2));
+  border-top: 1px solid rgba(184, 209, 241, 0.17);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.shop-footer-bottom p {
+  margin: 0;
+  color: #b9cbe3;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.footer-admin-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-shrink: 0;
+  color: #8fc8ff;
+  font-size: 11px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-admin-link svg {
+  width: 13px;
+  height: 13px;
+}
+
+.footer-admin-link:hover {
+  color: #fff;
+  transform: translateX(2px);
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .shop-footer-main {
+    width: calc(100% - 40px);
+    grid-template-columns: 1fr 1.25fr;
+    gap: 18px 0;
+    padding: 18px 0;
+  }
+
+  .footer-brand-column {
+    padding-right: 15px;
+  }
+
+  .footer-brand-name {
+    font-size: clamp(15px, 1.8vw, 19px);
+  }
+
+  .footer-links-column {
+    padding-right: 0;
+    padding-left: 18px;
+  }
+
+  .footer-quick-links {
+    flex-wrap: wrap;
+    row-gap: 7px;
+  }
+
+  .footer-location-column {
+    grid-column: 1 / -1;
+    min-height: auto;
+    padding: 12px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(184, 209, 241, 0.2);
+  }
+
+  .footer-location-column h3 {
+    margin-bottom: 8px;
+  }
+
+  .footer-link-item {
+    gap: 7px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .shop-footer-main {
+    width: calc(100% - 30px);
+    grid-template-columns: 1fr;
+    gap: 17px;
+    padding: 19px 0;
+  }
+
+  .footer-brand-column {
+    min-height: auto;
+    padding: 0 0 15px;
+    border-bottom: 1px solid rgba(184, 209, 241, 0.2);
+  }
+
+  .footer-brand-icon {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+    border-radius: 11px;
+  }
+
+  .footer-brand-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .footer-brand {
+    gap: 9px;
+  }
+
+  .footer-brand-name {
+    font-size: clamp(15px, 4.7vw, 20px);
+    letter-spacing: -0.4px;
+  }
+
+  .footer-brand-tagline {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .footer-socials {
+    padding-left: 0;
+    margin-top: 11px;
+    gap: 11px;
+  }
+
+  .footer-social-icon {
+    width: 27px;
+    height: 27px;
+    flex-basis: 27px;
+  }
+
+  .footer-links-column {
+    min-height: auto;
+    padding: 0 0 15px;
+    border-left: 0;
+    border-bottom: 1px solid rgba(184, 209, 241, 0.2);
+  }
+
+  .footer-links-column h3,
+  .footer-location-column h3 {
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+
+  .footer-quick-links {
+    flex-wrap: wrap;
+    gap: 9px 7px;
+    white-space: normal;
+  }
+
+  .footer-link-item {
+    gap: 7px;
+  }
+
+  .footer-link-item a {
+    font-size: 12px;
+  }
+
+  .footer-link-divider {
+    font-size: 14px;
+  }
+
+  .footer-location-column {
+    grid-column: auto;
+    min-height: auto;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .footer-location-link {
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .footer-location-link svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .shop-footer-bottom {
+    min-height: auto;
+    padding: 11px 15px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .shop-footer-bottom p {
+    font-size: 10px;
+  }
+
+  .footer-admin-link {
+    font-size: 11px;
+  }
+}
+
+/* EXTRA SMALL SCREENS */
+
+@media (max-width: 360px) {
+  .footer-brand-name {
+    font-size: 14px;
+  }
+
+  .footer-brand-tagline {
+    font-size: 6px;
+    letter-spacing: 0.8px;
+  }
+
+  .footer-brand-icon {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px;
+  }
+
+  .footer-link-item a {
+    font-size: 11px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-footer *,
+  .shop-footer *::before,
+  .shop-footer *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,1896 @@
+
+/* =========================================================
+   RAHUL SURGICAL HOUSE
+   Products page and product details modal
+   Responsive layout | No product ratings
+   ========================================================= */
+
+/* 1. DESIGN TOKENS */
+
+:root {
+  --product-blue: #0878ff;
+  --product-blue-dark: #075bc4;
+  --product-navy: #102d52;
+  --product-text: #405777;
+  --product-muted: #71839e;
+  --product-border: #e3ebf5;
+  --product-surface: #f4f8fd;
+  --product-green: #08ad70;
+  --product-green-dark: #07945f;
+  --product-radius: 12px;
+  --product-shadow: 0 12px 35px rgba(16, 45, 82, 0.08);
+}
+
+/* Apply predictable sizing to the products page and modal. */
+.products-section,
+.products-section *,
+.product-modal-overlay,
+.product-modal-overlay * {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   2. PRODUCTS PAGE HEADER AND TOOLBAR
+   ========================================================= */
+
+.products-section {
+  display: block;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 22px 24px 30px;
+  color: var(--product-navy);
+  background: #fff;
+}
+
+.products-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.products-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.products-heading-accent {
+  width: 20px;
+  height: 4px;
+  flex-shrink: 0;
+  background: var(--product-blue);
+  border-radius: 20px;
+}
+
+.products-title h1 {
+  margin: 0;
+  color: var(--product-navy);
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.products-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.products-count {
+  color: var(--product-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.products-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 37px;
+  padding: 0 11px;
+  color: var(--product-muted);
+  background: #fff;
+  border: 1px solid var(--product-border);
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.products-sort select {
+  max-width: 140px;
+  padding: 6px 0;
+  color: var(--product-navy);
+  background: transparent;
+  border: none;
+  outline: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.products-view-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.products-view-controls button {
+  display: grid;
+  width: 37px;
+  height: 37px;
+  place-items: center;
+  color: var(--product-muted);
+  background: #fff;
+  border: 1px solid var(--product-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.products-view-controls button:hover,
+.products-view-controls button.active {
+  color: #fff;
+  background: var(--product-blue);
+  border-color: var(--product-blue);
+}
+
+/* =========================================================
+   3. PRODUCT GRID AND CARDS
+   ========================================================= */
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 13px;
+  width: 100%;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--product-border);
+  border-radius: var(--product-radius);
+  box-shadow: 0 3px 12px rgba(16, 45, 82, 0.035);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  border-color: #cfe2fb;
+  box-shadow: var(--product-shadow);
+}
+
+/* Product card image. */
+.product-image-area {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 150px;
+  margin: 8px 8px 0;
+  overflow: hidden;
+  background: #f7faff;
+  border-radius: 9px;
+}
+
+.product-image-area img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: multiply;
+  transition: transform 0.25s ease;
+}
+
+.product-card:hover .product-image-area img {
+  transform: scale(1.04);
+}
+
+/* Product badges. */
+.product-badge {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  z-index: 2;
+  padding: 5px 9px;
+  color: #fff;
+  background: var(--product-green);
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.badge-new {
+  background: var(--product-blue);
+}
+
+.badge-best-seller {
+  background: #f59e0b;
+}
+
+.badge-sale {
+  background: #e74759;
+}
+
+/* Favorite button. */
+.product-favorite {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  padding: 0;
+  color: var(--product-navy);
+  background: #fff;
+  border: 1px solid var(--product-border);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(16, 45, 82, 0.08);
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.product-favorite:hover {
+  transform: scale(1.07);
+}
+
+.product-favorite.favorited {
+  color: #e63e55;
+}
+
+/* Product card information. */
+.product-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 10px;
+}
+
+.product-category {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 7px;
+  padding: 4px 7px;
+  overflow: hidden;
+  color: var(--product-blue);
+  background: #edf5ff;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.4;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-category:hover {
+  background: #dceaff;
+}
+
+.product-card-content h2 {
+  margin: 0 0 7px;
+  color: var(--product-navy);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* Hide ratings throughout the product interface. */
+.product-rating,
+.product-stars,
+.product-modal-rating {
+  display: none !important;
+}
+
+/* Limit product descriptions to two lines in cards. */
+.product-description {
+  display: -webkit-box;
+  min-height: 32px;
+  margin: 0 0 10px;
+  overflow: hidden;
+  color: var(--product-muted);
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Price-on-request label. */
+.product-inquiry-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  margin-bottom: 10px;
+  color: var(--product-text);
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.inquiry-status-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: var(--product-green);
+  border-radius: 50%;
+}
+
+/* Product card actions. */
+.product-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 6px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.product-details-button,
+.product-whatsapp-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 34px;
+  padding: 6px;
+  border: none;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.product-details-button {
+  color: var(--product-blue);
+  background: #edf5ff;
+}
+
+.product-details-button:hover {
+  background: #dceaff;
+}
+
+.product-whatsapp-button {
+  color: #fff;
+  background: var(--product-green);
+}
+
+.product-whatsapp-button:hover {
+  color: #fff;
+  background: var(--product-green-dark);
+}
+
+/* Visible keyboard focus for accessible navigation. */
+.products-section button:focus-visible,
+.products-section a:focus-visible,
+.product-modal button:focus-visible,
+.product-modal a:focus-visible {
+  outline: 3px solid rgba(8, 120, 255, 0.35);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   4. PRODUCT LIST VIEW
+   ========================================================= */
+
+.products-grid.products-list-view {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.products-list-view .product-card {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.products-list-view .product-image-area {
+  height: 160px;
+  margin: 10px;
+}
+
+.products-list-view .product-card-content {
+  padding: 14px;
+}
+
+.products-list-view .product-description {
+  min-height: 0;
+}
+
+.products-list-view .product-actions {
+  max-width: 360px;
+}
+
+/* =========================================================
+   5. FILTERS AND EMPTY STATES
+   ========================================================= */
+
+.products-active-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 0 18px;
+  padding: 12px;
+  background: linear-gradient(110deg, #f3f8ff, #fff);
+  border: 1px solid #dce9ff;
+  border-radius: 10px;
+}
+
+.filter-result-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.filter-result-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  place-items: center;
+  color: var(--product-blue);
+  background: #fff;
+  border: 1px solid #e0ebff;
+  border-radius: 9px;
+}
+
+.filter-result-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.filter-result-label {
+  color: var(--product-muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.filter-result-text strong {
+  color: var(--product-navy);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.filter-result-count {
+  color: var(--product-muted);
+  font-size: 11px;
+}
+
+.clear-filter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  flex-shrink: 0;
+  padding: 0 10px;
+  color: var(--product-text);
+  background: #fff;
+  border: 1px solid var(--product-border);
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.clear-filter-button:hover {
+  background: #edf5ff;
+}
+
+/* Loading, error, and no-results messages. */
+.no-products-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 230px;
+  padding: 30px 20px;
+  color: var(--product-muted);
+  background: #f9fbff;
+  border: 1px dashed #d7e4f5;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.no-products-message h2 {
+  margin: 8px 0;
+  color: var(--product-navy);
+  font-size: 20px;
+}
+
+.no-products-message p {
+  max-width: 440px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.no-products-message a {
+  color: var(--product-blue);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* Explore categories link. */
+.products-bottom-link {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.products-bottom-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  color: var(--product-blue);
+  border: 1px solid #dceaff;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.products-bottom-link a:hover {
+  background: #edf5ff;
+}
+
+/* =========================================================
+   6. PRODUCT DETAILS MODAL — OVERLAY AND CONTAINER
+   ========================================================= */
+
+.product-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding: 18px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  background: rgba(5, 19, 39, 0.72);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  animation: productOverlayIn 0.2s ease both;
+}
+
+/* Desktop: two-column modal with internal scrolling. */
+.product-modal-overlay .product-modal {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-rows: auto;
+  align-items: start;
+  gap: 24px;
+  flex: 0 1 auto;
+  width: min(920px, calc(100vw - 40px));
+  max-width: 920px;
+  min-width: 0;
+  height: auto;
+  max-height: calc(100vh - 36px);
+  max-height: calc(100dvh - 36px);
+  margin: auto;
+  padding: 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c5d6ec #f4f8fd;
+  box-sizing: border-box;
+  color: var(--product-navy);
+  background: #fff;
+  border: 1px solid #e4edf8;
+  border-radius: 18px;
+  box-shadow: 0 28px 85px rgba(0, 0, 0, 0.28);
+  animation: productModalIn 0.24s ease both;
+}
+
+/* Custom scrollbar for the modal. */
+.product-modal::-webkit-scrollbar {
+  width: 7px;
+}
+
+.product-modal::-webkit-scrollbar-track {
+  background: #f4f8fd;
+}
+
+.product-modal::-webkit-scrollbar-thumb {
+  background: #c5d6ec;
+  border-radius: 10px;
+}
+
+/* Close button stays above the modal content. */
+.product-modal .product-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 30;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  color: var(--product-navy);
+  background: #fff;
+  border: 1px solid #e5edf7;
+  border-radius: 50%;
+  box-shadow: 0 3px 12px rgba(16, 45, 82, 0.09);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.product-modal .product-modal-close:hover {
+  background: #edf5ff;
+}
+
+/* =========================================================
+   7. MODAL LEFT COLUMN — IMAGE GALLERY
+   ========================================================= */
+
+.product-modal .product-modal-gallery {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding-top: 8px;
+  overflow: visible;
+}
+
+/* Main product image container. */
+.product-modal .product-modal-main-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 300px;
+  min-height: 0;
+  max-height: none;
+  padding: 12px;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: radial-gradient(
+    circle at 45% 38%,
+    #fff 0%,
+    #f3f8ff 58%,
+    #e6f1ff 100%
+  );
+  border: 1px solid #edf3fb;
+  border-radius: 12px;
+}
+
+.product-modal .product-modal-main-image > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: multiply;
+}
+
+/* Previous, next, and expand image controls. */
+.product-modal .product-image-nav,
+.product-modal .product-image-expand {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  padding: 0;
+  color: var(--product-navy);
+  background: #fff;
+  border: 1px solid #e5edf7;
+  border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(16, 45, 82, 0.12);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.product-modal .product-image-nav:hover,
+.product-modal .product-image-expand:hover {
+  background: #edf5ff;
+}
+
+.product-modal .product-image-nav {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.product-modal .product-image-nav.previous {
+  left: 10px;
+}
+
+.product-modal .product-image-nav.next {
+  right: 10px;
+}
+
+.product-modal .product-image-expand {
+  top: 10px;
+  right: 10px;
+}
+
+/* Image counter. */
+.product-modal .product-image-counter {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 8px;
+  color: #fff;
+  background: rgba(16, 45, 82, 0.75);
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Horizontally scrollable image thumbnails. */
+.product-modal .product-modal-thumbnails {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 2px 0 5px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #c5d6ec transparent;
+}
+
+.product-modal .product-modal-thumbnails button {
+  display: grid;
+  flex: 0 0 60px;
+  width: 60px;
+  height: 56px;
+  place-items: center;
+  padding: 5px;
+  overflow: hidden;
+  background: #f7faff;
+  border: 1px solid #dce8f8;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.product-modal .product-modal-thumbnails button.active {
+  padding: 4px;
+  background: #edf5ff;
+  border: 2px solid var(--product-blue);
+}
+
+.product-modal .product-modal-thumbnails img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Gallery caption. */
+.product-modal .product-gallery-caption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  color: var(--product-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.product-modal .product-gallery-caption svg {
+  flex-shrink: 0;
+  color: var(--product-blue);
+}
+
+/* =========================================================
+   8. MODAL RIGHT COLUMN — PRODUCT INFORMATION
+   ========================================================= */
+
+.product-modal .product-modal-info {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 8px 0 0;
+  overflow: visible;
+}
+
+/* Category and stock badges. */
+.product-modal .product-modal-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  padding-right: 38px;
+}
+
+.product-modal .product-modal-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 7px 10px;
+  color: var(--product-blue);
+  background: #e8f2ff;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.product-modal .product-modal-category:hover {
+  background: #dceaff;
+}
+
+.product-modal .product-modal-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  color: #05965b;
+  background: #e5fbf2;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.product-modal .product-modal-stock > span {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: var(--product-green);
+  border-radius: 50%;
+}
+
+.product-modal .product-modal-stock.out-of-stock {
+  color: #d33d4b;
+  background: #fff0f1;
+}
+
+.product-modal .product-modal-stock.out-of-stock > span {
+  background: #e63e55;
+}
+
+/* Product title. */
+.product-modal .product-modal-info h2 {
+  margin: 12px 0 9px;
+  padding: 0;
+  color: var(--product-navy);
+  font-size: clamp(23px, 2vw, 27px);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.4px;
+  overflow-wrap: anywhere;
+}
+
+/* Hide modal rating sections. */
+.product-modal .product-modal-rating,
+.product-modal .product-rating,
+.product-modal .product-stars {
+  display: none !important;
+}
+
+/* Full product description. */
+.product-modal .product-modal-intro {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  color: #657b99;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: visible;
+}
+
+/* =========================================================
+   9. PRODUCT FEATURE CARDS
+   ========================================================= */
+
+.product-modal .product-modal-features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  margin-top: 13px;
+}
+
+.product-modal .product-feature-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 70px;
+  padding: 7px 4px;
+  color: var(--product-blue);
+  background: linear-gradient(145deg, #f6faff, #eff6ff);
+  border: 1px solid #edf3fc;
+  border-radius: 9px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.product-modal .product-feature-card svg {
+  flex-shrink: 0;
+  margin-bottom: 2px;
+}
+
+.product-modal .product-feature-card span {
+  color: var(--product-navy);
+  font-size: 9px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.product-modal .product-feature-card small {
+  color: var(--product-muted);
+  font-size: 8px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* =========================================================
+   10. PRICE AND QUOTE INFORMATION
+   ========================================================= */
+
+.product-modal .product-modal-price-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid #edf1f7;
+}
+
+.product-modal .product-modal-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+}
+
+.product-modal .product-modal-price > span {
+  color: var(--product-navy);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.product-modal .product-modal-price > strong {
+  color: var(--product-blue);
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.product-modal .product-modal-price > small {
+  color: var(--product-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Bulk quotation note. */
+.product-modal .product-modal-quote-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  color: var(--product-blue);
+  background: #eaf6ff;
+  border: 1px solid #e1f0ff;
+  border-radius: 9px;
+}
+
+.product-modal .product-modal-quote-note svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.product-modal .product-modal-quote-note > span {
+  color: #345779;
+  font-size: 10px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   11. QUANTITY AND DELIVERY
+   ========================================================= */
+
+.product-modal .product-modal-quantity-box {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  height: auto;
+  margin-top: 13px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #edf1f7;
+}
+
+.product-modal .product-modal-quantity {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.product-modal .product-modal-quantity > strong {
+  color: var(--product-navy);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Quantity selector. */
+.product-modal .product-quantity-control {
+  display: grid;
+  grid-template-columns: 34px minmax(24px, 1fr) 34px;
+  align-items: center;
+  width: 100%;
+  max-width: 160px;
+  min-height: 36px;
+  overflow: hidden;
+  background: #f0f5fc;
+  border: 1px solid #e6edf7;
+  border-radius: 8px;
+}
+
+.product-modal .product-quantity-control button {
+  display: grid;
+  width: 34px;
+  height: 36px;
+  place-items: center;
+  padding: 0;
+  color: var(--product-navy);
+  background: #edf2f9;
+  border: none;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.product-modal .product-quantity-control button:hover:not(:disabled) {
+  color: var(--product-blue);
+  background: #dceaff;
+}
+
+.product-modal .product-quantity-control button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.product-modal .product-quantity-control > span {
+  display: grid;
+  min-width: 0;
+  min-height: 36px;
+  place-items: center;
+  color: var(--product-navy);
+  background: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Delivery availability. */
+.product-modal .product-modal-delivery {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.product-modal .product-delivery-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  place-items: center;
+  color: var(--product-blue);
+  background: #edf5ff;
+  border-radius: 9px;
+}
+
+.product-modal .product-modal-delivery > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.product-modal .product-modal-delivery strong {
+  color: var(--product-navy);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.product-modal .product-modal-delivery small {
+  color: var(--product-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   12. MODAL ACTION BUTTONS
+   Keep actions in normal flow so they never cover details.
+   ========================================================= */
+
+.product-modal .product-modal-actions {
+  position: static !important;
+  inset: auto;
+  transform: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+  overflow: visible;
+  background: #fff;
+  border-top: 1px solid #edf1f7;
+}
+
+.product-modal .product-modal-whatsapp,
+.product-modal .product-modal-continue {
+  position: static !important;
+  inset: auto;
+  transform: none;
+  display: flex;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  height: auto;
+  margin: 0;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.product-modal .product-modal-whatsapp {
+  color: #fff;
+  background: var(--product-green);
+}
+
+.product-modal .product-modal-whatsapp:hover {
+  color: #fff;
+  background: var(--product-green-dark);
+}
+
+.product-modal .product-modal-whatsapp > svg,
+.product-modal .product-modal-continue > svg {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+}
+
+.product-modal .product-modal-whatsapp > span {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.product-modal .product-modal-whatsapp.is-disabled,
+.product-modal .product-modal-whatsapp[aria-disabled="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.product-modal .product-modal-continue {
+  color: var(--product-blue);
+  background: #eaf3ff;
+}
+
+.product-modal .product-modal-continue:hover {
+  background: #d8eaff;
+}
+
+/* =========================================================
+   13. ANIMATIONS
+   ========================================================= */
+
+@keyframes productOverlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes productModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================================
+   14. RESPONSIVE LAYOUT
+   ========================================================= */
+
+/* Large desktop displays. */
+@media (min-width: 1500px) {
+  .products-grid:not(.products-list-view) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .product-image-area {
+    height: 150px;
+  }
+}
+
+/* Laptops and medium desktop screens. */
+@media (max-width: 1200px) {
+  .products-section {
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  .products-grid:not(.products-list-view) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .product-modal-overlay .product-modal {
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .product-modal .product-modal-main-image {
+    height: 270px;
+  }
+
+  .product-modal .product-modal-price-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+/* Tablet: display the gallery above the product details. */
+@media (max-width: 900px) {
+  .product-modal-overlay {
+    align-items: flex-start;
+    padding: 14px;
+  }
+
+  .product-modal-overlay .product-modal {
+    display: flex !important;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    max-width: 680px;
+    max-height: calc(100vh - 28px);
+    max-height: calc(100dvh - 28px);
+    padding: 18px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .product-modal .product-modal-gallery,
+  .product-modal .product-modal-info {
+    position: relative;
+    grid-column: auto;
+    grid-row: auto;
+    width: 100%;
+    min-width: 0;
+    padding-top: 0;
+  }
+
+  .product-modal .product-modal-main-image {
+    height: 270px;
+  }
+
+  .product-modal .product-modal-price-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile phones: compact product cards and modal. */
+@media (max-width: 650px) {
+  .products-section {
+    padding: 18px 12px 28px;
+  }
+
+  .products-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .products-title h1 {
+    font-size: 21px;
+  }
+
+  .products-toolbar {
+    width: 100%;
+    justify-content: space-between;
+    gap: 7px;
+  }
+
+  .products-count {
+    font-size: 10px;
+  }
+
+  .products-sort {
+    min-height: 34px;
+    padding: 0 7px;
+    font-size: 10px;
+  }
+
+  .products-sort select {
+    max-width: 95px;
+    font-size: 10px;
+  }
+
+  .products-view-controls button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .products-grid:not(.products-list-view) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .product-image-area {
+    height: 125px;
+    margin: 7px 7px 0;
+  }
+
+  .product-card-content {
+    padding: 9px;
+  }
+
+  .product-card-content h2 {
+    font-size: 12px;
+  }
+
+  .product-category {
+    font-size: 9px;
+  }
+
+  .product-description {
+    min-height: 30px;
+    font-size: 10px;
+  }
+
+  .product-actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .product-details-button,
+  .product-whatsapp-button {
+    min-height: 34px;
+    font-size: 10px;
+  }
+
+  /* Compact horizontal cards in list view. */
+  .products-list-view .product-card {
+    grid-template-columns: 105px minmax(0, 1fr);
+  }
+
+  .products-list-view .product-image-area {
+    height: 130px;
+    margin: 7px;
+  }
+
+  .products-list-view .product-card-content {
+    padding: 10px;
+  }
+
+  /* Active filter layout on mobile. */
+  .products-active-filter {
+    gap: 7px;
+    padding: 9px;
+  }
+
+  .filter-result-icon {
+    width: 31px;
+    height: 31px;
+  }
+
+  .filter-result-text strong {
+    font-size: 12px;
+  }
+
+  .clear-filter-button {
+    min-height: 29px;
+    padding: 0 7px;
+    font-size: 9px;
+  }
+
+  /* Center the modal and keep its contents scrollable. */
+  .product-modal-overlay {
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 12px !important;
+    overflow-y: auto !important;
+  }
+
+  .product-modal-overlay .product-modal {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    width: min(100%, 360px) !important;
+    max-width: 360px !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: 82dvh !important;
+    margin: auto !important;
+    padding: 12px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    border-radius: 14px !important;
+  }
+
+  /* Smaller main product image. */
+  .product-modal .product-modal-gallery {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .product-modal .product-modal-main-image {
+    width: 100% !important;
+    height: 175px !important;
+    min-height: 175px !important;
+    max-height: 175px !important;
+    padding: 6px !important;
+    overflow: hidden !important;
+  }
+
+  .product-modal .product-modal-main-image > img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+
+  /* Keep image controls inside the image. */
+  .product-modal .product-image-nav,
+  .product-modal .product-image-expand {
+    width: 30px !important;
+    height: 30px !important;
+  }
+
+  .product-modal .product-image-nav.previous {
+    left: 6px !important;
+  }
+
+  .product-modal .product-image-nav.next {
+    right: 6px !important;
+  }
+
+  /* Compact thumbnail strip. */
+  .product-modal .product-modal-thumbnails {
+    display: flex !important;
+    gap: 6px !important;
+    width: 100% !important;
+    margin-top: 7px !important;
+    overflow-x: auto !important;
+  }
+
+  .product-modal .product-modal-thumbnails button {
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    height: 46px !important;
+    padding: 4px !important;
+  }
+
+  .product-modal .product-gallery-caption {
+    gap: 6px !important;
+    margin-top: 8px !important;
+    font-size: 10px !important;
+  }
+
+  /* Product information uses the full modal width. */
+  .product-modal .product-modal-info {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .product-modal .product-modal-topline {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    padding-right: 25px !important;
+  }
+
+  .product-modal .product-modal-category,
+  .product-modal .product-modal-stock {
+    padding: 5px 7px !important;
+    font-size: 9px !important;
+  }
+
+  .product-modal .product-modal-info h2 {
+    margin: 8px 0 6px !important;
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .product-modal .product-modal-intro {
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  /* Four compact feature cards. */
+  .product-modal .product-modal-features {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    width: 100% !important;
+    margin-top: 10px !important;
+  }
+
+  .product-modal .product-feature-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+    min-height: 62px !important;
+    padding: 5px 2px !important;
+    text-align: center !important;
+  }
+
+  .product-modal .product-feature-card svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+
+  .product-modal .product-feature-card span {
+    font-size: 8px !important;
+    line-height: 1.3 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .product-modal .product-feature-card small {
+    font-size: 7px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Stack price and quote notice to avoid narrow columns. */
+  .product-modal .product-modal-price-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+    margin-top: 10px !important;
+    padding-top: 9px !important;
+  }
+
+  .product-modal .product-modal-price > strong {
+    font-size: 18px !important;
+  }
+
+  .product-modal .product-modal-quote-note {
+    width: 100% !important;
+    padding: 8px !important;
+  }
+
+  /* Keep quantity and delivery controls readable. */
+  .product-modal .product-modal-quantity-box {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+    margin-top: 10px !important;
+    padding-bottom: 9px !important;
+  }
+
+  .product-modal .product-modal-quantity {
+    gap: 7px !important;
+  }
+
+  .product-modal .product-modal-delivery {
+    padding-top: 9px !important;
+    border-top: 1px solid #edf1f7 !important;
+  }
+
+  .product-modal .product-delivery-icon {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  /* Keep buttons below all product information. */
+  .product-modal .product-modal-actions {
+    position: static !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 7px !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 8px 0 0 !important;
+    padding: 9px 0 0 !important;
+    overflow: visible !important;
+    border-top: 1px solid #edf1f7 !important;
+    background: #fff !important;
+  }
+
+  .product-modal .product-modal-whatsapp,
+  .product-modal .product-modal-continue {
+    position: static !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 37px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+    text-align: center !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+  }
+
+  .product-modal .product-modal-whatsapp svg,
+  .product-modal .product-modal-continue svg {
+    flex-shrink: 0 !important;
+  }
+
+  /* Keep the close button accessible. */
+  .product-modal .product-modal-close {
+    top: 6px !important;
+    right: 6px !important;
+    width: 28px !important;
+    height: 28px !important;
+  }
+}
+
+/* =========================================================
+   15. EXTRA-SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 380px) {
+  .products-count {
+    width: 100%;
+  }
+
+  .products-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .products-grid:not(.products-list-view) {
+    gap: 8px;
+  }
+
+  .product-image-area {
+    height: 105px;
+  }
+
+  .product-card-content {
+    padding: 7px;
+  }
+
+  /* Narrower modal for very small devices. */
+  .product-modal-overlay .product-modal {
+    width: min(100%, 340px) !important;
+    max-width: 340px !important;
+    padding: 10px !important;
+    gap: 10px !important;
+  }
+
+  .product-modal .product-modal-main-image {
+    height: 155px !important;
+    min-height: 155px !important;
+    max-height: 155px !important;
+  }
+
+  .product-modal .product-modal-features {
+    gap: 3px !important;
+  }
+
+  .product-modal .product-feature-card {
+    min-height: 58px !important;
+    padding: 4px 2px !important;
+  }
+
+  .product-modal .product-feature-card span {
+    font-size: 7px !important;
+  }
+
+  .product-modal .product-feature-card small {
+    font-size: 7px !important;
+  }
+
+  .product-modal .product-modal-info h2 {
+    font-size: 19px !important;
+  }
+}
+
+/* =========================================================
+   16. REDUCED-MOTION ACCESSIBILITY
+   Respect the user's operating-system motion preference.
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .product-image-area img,
+  .product-modal-overlay,
+  .product-modal,
+  .product-modal button,
+  .product-modal a {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+
+/* =========================================================
+   FINAL OVERRIDE — FIX NARROW PRODUCT DETAILS MODAL
+   Add this at the very bottom of Products.css
+   ========================================================= */
+
+/* Desktop: give the image and details enough room. */
+@media (min-width: 901px) {
+  body .product-modal-overlay .product-modal {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 26px !important;
+
+    width: min(920px, calc(100vw - 40px)) !important;
+    max-width: 920px !important;
+    min-width: 0 !important;
+
+    height: auto !important;
+    max-height: calc(100vh - 40px) !important;
+    max-height: calc(100dvh - 40px) !important;
+
+    margin: auto !important;
+    padding: 24px !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  body .product-modal .product-modal-main-image {
+    height: 320px !important;
+    max-height: none !important;
+  }
+
+  body .product-modal .product-modal-info {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  body .product-modal .product-modal-actions {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) !important;
+    gap: 10px !important;
+  }
+}
+
+/* Mobile and tablet: keep the modal within the screen. */
+@media (max-width: 900px) {
+  body .product-modal-overlay .product-modal {
+    width: 100% !important;
+    max-width: 680px !important;
+    min-width: 0 !important;
+    max-height: calc(100vh - 28px) !important;
+    max-height: calc(100dvh - 28px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+}
+
+/* Small phones: stack the image and details vertically. */
+@media (max-width: 650px) {
+  body .product-modal-overlay .product-modal {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 360px !important;
+    padding: 12px !important;
+  }
+
+  body .product-modal .product-modal-main-image {
+    height: 175px !important;
+    min-height: 175px !important;
+  }
+
+  body .product-modal .product-modal-actions {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

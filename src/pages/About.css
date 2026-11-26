@@ -1,0 +1,882 @@
+
+/* =========================================
+   RAHUL SURGICAL HOUSE — ABOUT PAGE
+   Compact, clean and responsive design
+========================================= */
+
+.about-page {
+  width: 100%;
+  overflow: hidden;
+  color: #102d52;
+  background: #ffffff;
+  font-family: inherit;
+}
+
+.about-page *,
+.about-page *::before,
+.about-page *::after {
+  box-sizing: border-box;
+}
+
+.about-page img {
+  display: block;
+  max-width: 100%;
+}
+
+.about-page a {
+  text-decoration: none;
+}
+
+/* ========== HERO SECTION ========== */
+
+.about-hero {
+  width: 100%;
+  padding: 24px 0;
+  background:
+    radial-gradient(
+      circle at 12% 35%,
+      rgba(207, 232, 255, 0.72),
+      transparent 38%
+    ),
+    linear-gradient(115deg, #f0f8ff, #ffffff 58%, #eef7ff);
+}
+
+.about-hero-inner {
+  width: min(calc(100% - 64px), 1250px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: 28px;
+}
+
+.about-hero-content {
+  min-width: 0;
+}
+
+.about-eyebrow,
+.about-section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: #0877f9;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+}
+
+.about-eyebrow > span {
+  width: 30px;
+  height: 2px;
+  border-radius: 5px;
+  background: #0877f9;
+}
+
+.about-hero h1 {
+  max-width: 490px;
+  margin: 0 0 12px;
+  color: #102d52;
+  font-size: clamp(30px, 3vw, 43px);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -1.5px;
+}
+
+.about-hero h1 > span {
+  color: #0877f9;
+}
+
+.about-intro {
+  max-width: 510px;
+  margin: 0;
+  color: #58718f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Hero highlights */
+
+.about-hero-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.about-point {
+  min-width: 0;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 8px;
+  border: 1px solid #deebff;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #173758;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.about-point-icon,
+.about-benefit-icon,
+.about-audience-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  color: #0877f9;
+  background: #e4f1ff;
+  border-radius: 50%;
+}
+
+.about-point-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.about-point-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ========== HERO IMAGE ========== */
+
+.about-hero-visual {
+  position: relative;
+  min-width: 0;
+  height: 280px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #eaf4ff;
+}
+
+.about-hero-visual > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+}
+
+/* Remove image caption completely */
+
+.about-image-caption {
+  display: none !important;
+}
+
+/* ========== BENEFITS STRIP ========== */
+
+.about-benefits-section {
+  width: min(calc(100% - 64px), 1250px);
+  margin: 12px auto 0;
+}
+
+.about-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  padding: 10px 8px;
+  border: 1px solid #e0edff;
+  border-radius: 12px;
+  background: #f0f7ff;
+}
+
+.about-benefit {
+  min-width: 0;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-right: 1px solid #dfebfa;
+}
+
+.about-benefit:last-child {
+  border-right: 0;
+}
+
+.about-benefit-icon {
+  width: 38px;
+  height: 38px;
+}
+
+.about-benefit-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.about-benefit h3 {
+  margin: 0 0 4px;
+  color: #102d52;
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1.35;
+}
+
+.about-benefit p {
+  margin: 0;
+  color: #7186a1;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+/* ========== WHO WE SERVE ========== */
+
+.about-audience-section {
+  width: min(calc(100% - 64px), 1250px);
+  margin: 16px auto;
+  display: grid;
+  grid-template-columns: 225px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.about-audience-heading {
+  min-width: 0;
+}
+
+.about-section-eyebrow {
+  margin-bottom: 8px;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+}
+
+.about-audience-heading h2 {
+  margin: 0 0 8px;
+  color: #102d52;
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.7px;
+}
+
+.about-audience-heading h2 span {
+  color: #0877f9;
+}
+
+.about-audience-heading > p {
+  max-width: 220px;
+  margin: 0 0 10px;
+  color: #6c82a0;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.about-explore-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #0877f9;
+  font-size: 10px;
+  font-weight: 850;
+  transition: gap 0.2s ease;
+}
+
+.about-explore-link:hover {
+  gap: 10px;
+}
+
+/* Three audience cards in one compact row */
+
+.about-audience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+}
+
+.about-audience-card {
+  min-width: 0;
+  height: 108px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42%;
+  overflow: hidden;
+  border: 1px solid #e0eaff;
+  border-radius: 10px;
+  background: #ffffff;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.about-audience-card:hover {
+  border-color: #b9d8ff;
+  box-shadow: 0 5px 14px rgba(19, 57, 99, 0.07);
+  transform: translateY(-2px);
+}
+
+.about-audience-content {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 8px 9px;
+}
+
+.about-audience-icon {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 5px;
+}
+
+.about-audience-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.about-audience-content h3 {
+  margin: 0 0 4px;
+  color: #102d52;
+  font-size: 9px;
+  font-weight: 850;
+  line-height: 1.35;
+}
+
+.about-audience-content p {
+  margin: 0;
+  color: #6c82a0;
+  font-size: 8px;
+  line-height: 1.45;
+}
+
+/* Audience images: fill the box without stretching */
+
+.about-audience-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #eff6ff;
+}
+
+.about-audience-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.about-audience-card:hover .about-audience-image img {
+  transform: scale(1.04);
+}
+
+/* ========== CONTACT BANNER ========== */
+
+.about-contact-banner {
+  position: relative;
+  width: min(calc(100% - 64px), 1250px);
+  min-height: 76px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 18px;
+  border-radius: 12px;
+  color: #ffffff;
+  background: linear-gradient(110deg, #0751cf, #0877f9);
+  box-shadow: 0 7px 20px rgba(8, 119, 249, 0.13);
+}
+
+.about-contact-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.about-contact-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.about-contact-copy h2 {
+  margin: 0 0 4px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.about-contact-copy p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.about-contact-button {
+  min-height: 36px;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 9px;
+  color: #ffffff;
+  background: #08ae62;
+  font-size: 10px;
+  font-weight: 850;
+  transition: background 0.2s ease;
+}
+
+.about-contact-button:hover {
+  color: #ffffff;
+  background: #078e51;
+}
+
+/* ========== BOTTOM LINKS ========== */
+
+.about-bottom-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 16px 16px;
+  color: #9aabc0;
+  font-size: 10px;
+}
+
+.about-bottom-links a {
+  color: #58718f;
+  font-weight: 750;
+}
+
+.about-bottom-links a:hover {
+  color: #0877f9;
+}
+
+/* ========== TABLET ========== */
+
+@media (max-width: 1000px) {
+  .about-hero-inner,
+  .about-benefits-section,
+  .about-audience-section,
+  .about-contact-banner {
+    width: calc(100% - 40px);
+  }
+
+  .about-hero-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(28px, 3.5vw, 36px);
+  }
+
+  .about-hero-visual {
+    height: 250px;
+  }
+
+  .about-hero-points {
+    gap: 5px;
+  }
+
+  .about-point {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 8px;
+  }
+
+  .about-benefit {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .about-audience-section {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .about-audience-grid {
+    gap: 8px;
+  }
+
+  .about-audience-card {
+    grid-template-columns: minmax(0, 1fr) 36%;
+    height: 118px;
+  }
+
+  .about-audience-content {
+    padding: 7px;
+  }
+
+  .about-audience-content h3 {
+    font-size: 9px;
+  }
+
+  .about-audience-content p {
+    font-size: 8px;
+  }
+}
+
+/* ========== MOBILE ========== */
+
+@media (max-width: 650px) {
+  .about-hero {
+    padding: 22px 0;
+  }
+
+  .about-hero-inner,
+  .about-benefits-section,
+  .about-audience-section,
+  .about-contact-banner {
+    width: calc(100% - 28px);
+  }
+
+  .about-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .about-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.1px;
+  }
+
+  .about-hero h1 {
+    max-width: 420px;
+    font-size: clamp(30px, 8vw, 38px);
+    letter-spacing: -1px;
+  }
+
+  .about-intro {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .about-hero-points {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .about-point {
+    min-height: 68px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 8px;
+    font-size: 9px;
+  }
+
+  .about-hero-visual {
+    height: 220px;
+  }
+
+  .about-benefits-section {
+    margin-top: 12px;
+  }
+
+  .about-benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .about-benefit {
+    min-height: 80px;
+    align-items: center;
+    padding: 9px;
+    border-bottom: 1px solid #dfebfa;
+  }
+
+  .about-benefit:nth-child(2) {
+    border-right: 0;
+  }
+
+  .about-benefit:nth-child(3),
+  .about-benefit:nth-child(4) {
+    border-bottom: 0;
+  }
+
+  .about-benefit-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .about-benefit h3 {
+    font-size: 10px;
+  }
+
+  .about-benefit p {
+    font-size: 9px;
+  }
+
+  .about-audience-section {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 22px;
+    margin-bottom: 20px;
+  }
+
+  .about-audience-heading h2 {
+    font-size: 25px;
+  }
+
+  .about-audience-heading > p {
+    max-width: 420px;
+    font-size: 11px;
+  }
+
+  .about-audience-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .about-audience-card {
+    height: 112px;
+    grid-template-columns: minmax(0, 1fr) 38%;
+  }
+
+  .about-audience-content {
+    padding: 10px 12px;
+  }
+
+  .about-audience-icon {
+    width: 29px;
+    height: 29px;
+    margin-bottom: 5px;
+  }
+
+  .about-audience-content h3 {
+    font-size: 10px;
+  }
+
+  .about-audience-content p {
+    font-size: 9px;
+  }
+
+  .about-contact-banner {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .about-contact-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .about-contact-copy {
+    flex-basis: calc(100% - 48px);
+  }
+
+  .about-contact-copy h2 {
+    font-size: 13px;
+  }
+
+  .about-contact-copy p {
+    font-size: 10px;
+  }
+
+  .about-contact-button {
+    width: 100%;
+    min-height: 38px;
+  }
+
+  .about-bottom-links {
+    gap: 8px;
+    font-size: 9px;
+  }
+}
+
+/* ========== SMALL MOBILE ========== */
+
+@media (max-width: 360px) {
+  .about-hero-points {
+    grid-template-columns: 1fr;
+  }
+
+  .about-point {
+    min-height: 42px;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .about-benefit {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page *,
+  .about-page *::before,
+  .about-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+/* =========================================
+   ANIMATED CONTACT BANNER
+========================================= */
+
+.about-contact-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  animation: contactBannerEnter 0.75s ease-out both;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Soft moving light effect */
+.about-contact-banner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: -80%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: contactBannerShine 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.about-contact-banner:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(8, 119, 249, 0.2);
+}
+
+/* Icon animation */
+.about-contact-icon {
+  animation: contactIconFloat 3s ease-in-out infinite;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.about-contact-banner:hover .about-contact-icon {
+  transform: scale(1.08) rotate(-5deg);
+  background: rgba(255, 255, 255, 0.23);
+}
+
+/* Heading and text */
+.about-contact-copy h2 {
+  transition: letter-spacing 0.3s ease;
+}
+
+.about-contact-banner:hover .about-contact-copy h2 {
+  letter-spacing: 0.2px;
+}
+
+.about-contact-copy p {
+  transition: opacity 0.3s ease;
+}
+
+.about-contact-banner:hover .about-contact-copy p {
+  opacity: 1;
+}
+
+/* WhatsApp button animation */
+.about-contact-button {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.about-contact-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 50, 30, 0.2);
+}
+
+.about-contact-button svg:last-child {
+  transition: transform 0.25s ease;
+}
+
+.about-contact-button:hover svg:last-child {
+  transform: translateX(4px);
+}
+
+.about-contact-button:active {
+  transform: scale(0.97);
+}
+
+/* Entrance animation */
+@keyframes contactBannerEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Moving shine */
+@keyframes contactBannerShine {
+  0%,
+  65% {
+    left: -80%;
+  }
+
+  100% {
+    left: 140%;
+  }
+}
+
+/* Gentle icon movement */
+@keyframes contactIconFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Accessibility: respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .about-contact-banner,
+  .about-contact-banner::before,
+  .about-contact-icon {
+    animation: none !important;
+  }
+
+  .about-contact-banner,
+  .about-contact-icon,
+  .about-contact-button,
+  .about-contact-button svg:last-child {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,434 @@
+
+/* =========================================
+   GLOBAL SCROLL BEHAVIOUR
+========================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Keep the category heading visible below the sticky header */
+#categories {
+  scroll-margin-top: 82px;
+}
+
+/* =========================================
+   STICKY HEADER
+========================================= */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid #edf2f8;
+  box-shadow: 0 3px 18px rgba(19, 57, 99, 0.04);
+  backdrop-filter: blur(12px);
+}
+
+.header-inner {
+  width: 100%;
+  min-height: 62px;
+  padding: 8px clamp(16px, 3.8vw, 54px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-sizing: border-box;
+}
+
+.site-header a {
+  text-decoration: none;
+}
+
+/* =========================================
+   BRAND LOGO
+========================================= */
+
+.brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10px;
+  color: #102d52;
+}
+
+.brand-symbol {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #fff;
+  background: linear-gradient(145deg, #09a9ff, #0871ed);
+  border-radius: 13px;
+  box-shadow: 0 5px 14px rgba(8, 119, 249, 0.19);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.brand-text strong {
+  font-size: clamp(15px, 1.35vw, 21px);
+  font-weight: 900;
+  letter-spacing: -0.65px;
+  white-space: nowrap;
+}
+
+.brand-text strong span {
+  color: #0877f9;
+}
+
+.brand-text small {
+  color: #6c83a0;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.6vw, 25px);
+}
+
+.main-nav > a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 0;
+  color: #173758;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+  cursor: pointer;
+}
+
+.main-nav > a:hover,
+.main-nav > a.active {
+  color: #0877f9;
+}
+
+/* Underline active navigation items */
+.main-nav > a.active::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  left: 0;
+  height: 2px;
+  border-radius: 3px;
+  background: #0877f9;
+}
+
+/* Categories link and dropdown arrow */
+.main-nav > .category-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* =========================================
+   HEADER ACTIONS
+========================================= */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 13px;
+}
+
+/* Search box */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  width: clamp(180px, 19vw, 280px);
+  height: 36px;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #edf5ff;
+}
+
+.search-leading-icon {
+  flex-shrink: 0;
+  margin-left: 11px;
+  color: #173758;
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 8px;
+  border: 0;
+  outline: 0;
+  color: #173758;
+  background: transparent;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.search-box input::placeholder {
+  color: #7187a2;
+}
+
+.search-box button {
+  display: grid;
+  flex-shrink: 0;
+  width: 37px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  color: #fff;
+  background: #0877f9;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.search-box button:hover {
+  background: #005fd5;
+}
+
+/* User and cart icons */
+
+.header-icon {
+  position: relative;
+  display: grid;
+  width: 27px;
+  height: 34px;
+  flex-shrink: 0;
+  place-items: center;
+  color: #173758;
+  transition: color 0.2s ease;
+}
+
+.header-icon:hover {
+  color: #0877f9;
+}
+
+.cart-count {
+  position: absolute;
+  top: 0;
+  right: -4px;
+  display: grid;
+  width: 15px;
+  height: 15px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #0877f9;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+/* Header WhatsApp button */
+
+.header-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 10px;
+  color: #fff;
+  background: #08ae62;
+  box-shadow: 0 5px 12px rgba(8, 174, 98, 0.15);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.header-whatsapp:hover {
+  color: #fff;
+  background: #078e51;
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   LAPTOP AND SMALL DESKTOP
+========================================= */
+
+@media (max-width: 1200px) {
+  .header-inner {
+    gap: 15px;
+    padding-inline: 20px;
+  }
+
+  .main-nav {
+    gap: 12px;
+  }
+
+  .header-actions {
+    gap: 9px;
+  }
+
+  .search-box {
+    width: 190px;
+  }
+
+  .brand-text small {
+    letter-spacing: 1.4px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 980px) {
+  #categories {
+    scroll-margin-top: 120px;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 10px 20px;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 23px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+
+  .search-box {
+    width: min(34vw, 250px);
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  #categories {
+    scroll-margin-top: 115px;
+  }
+
+  .header-inner {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand-symbol {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .brand-symbol svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .brand-text strong {
+    font-size: 14px;
+    letter-spacing: -0.5px;
+  }
+
+  .brand-text small {
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+
+  .header-actions {
+    gap: 9px;
+  }
+
+  .search-box {
+    width: 36px;
+    background: transparent;
+  }
+
+  .search-leading-icon,
+  .search-box input {
+    display: none;
+  }
+
+  .search-box button {
+    width: 36px;
+    border-radius: 10px;
+  }
+
+  .header-icon {
+    width: 23px;
+  }
+
+  .header-whatsapp {
+    width: 37px;
+    min-height: 36px;
+    padding: 0;
+  }
+
+  .header-whatsapp span {
+    display: none;
+  }
+
+  .main-nav {
+    gap: 22px;
+    padding-bottom: 2px;
+  }
+
+  .main-nav > a {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .site-header *,
+  .site-header *::before,
+  .site-header *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+.categories-strip {
+  scroll-margin-top: 82px;
+}
+
+@media (max-width: 980px) {
+  .categories-strip {
+    scroll-margin-top: 120px;
+  }
+}

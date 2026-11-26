@@ -1,0 +1,43 @@
+
+/* Shared application layout */
+
+.site-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.site-shell > main {
+  flex: 1;
+  width: 100%;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: #fff;
+}
+
+.site-header a {
+  text-decoration: none;
+}
+
+.site-footer {
+  width: 100%;
+  margin-top: auto;
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+  }
+
+  .site-shell > main {
+    min-width: 0;
+  }
+}
