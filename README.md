@@ -1,28 +1,33 @@
 # Rahul Surgical House
 
-A modern, responsive surgical and medical equipment website built to make medical products accessible to hospitals, clinics, laboratories, and healthcare professionals.
+A modern, responsive surgical and medical equipment website designed to make quality medical products accessible to hospitals, clinics, laboratories, healthcare professionals, and individuals.
 
-## About the Project
+## 🌐 Live Website
 
-Rahul Surgical House is a web-based platform designed for browsing and managing surgical instruments, medical equipment, healthcare supplies, and related products.
+**Live Demo:** [Rahul Surgical House](https://rahul-surgical-house-rjdo506ak-rupeshjaiswals-projects.vercel.app/)
 
-The application provides a user-friendly shopping experience along with an admin dashboard for managing products and categories.
+## 📌 About the Project
 
-## Features
+Rahul Surgical House is a web-based platform developed to showcase and manage surgical instruments, medical equipment, healthcare supplies, and related products.
+
+The platform provides a user-friendly interface for browsing products and categories, along with a dedicated admin dashboard for managing website content and inventory.
+
+## ✨ Features
 
 - Modern and responsive user interface
-- Home page with featured content
+- Homepage with featured content
 - Product listing and browsing
 - Product categories management
 - Admin dashboard
-- Admin login and protected routes
+- Admin authentication and protected routes
 - Add, edit, and manage products
-- Add and manage product categories
+- Create and manage product categories
 - Firebase integration
 - About and Contact pages
-- Responsive design for desktop and mobile devices
+- Responsive layout for desktop, tablet, and mobile devices
+- Live deployment using Vercel
 
-## Technologies Used
+## 🛠️ Technologies Used
 
 | Technology | Purpose |
 |---|---|
@@ -31,16 +36,20 @@ The application provides a user-friendly shopping experience along with an admin
 | JavaScript | Application logic |
 | CSS3 | Styling and responsive design |
 | Firebase | Backend services and integration |
+| Firebase Authentication | Admin authentication |
+| Cloud Firestore | Database management |
+| Firebase Storage | File and image storage |
 | ESLint | Code quality and linting |
 | Git & GitHub | Version control |
+| Vercel | Hosting and deployment |
 
-## Project Structure
+## 📂 Project Structure
 
 ```text
 rahul-surgical-house/
 │
 ├── public/
-│   ├── images and icons
+│   └── images and icons
 │
 ├── src/
 │   ├── admin/
@@ -77,7 +86,7 @@ rahul-surgical-house/
 └── README.md
 ```
 
-## Getting Started
+## 🚀 Getting Started
 
 Follow these instructions to run the project locally.
 
@@ -101,9 +110,20 @@ npm install
 
 ### 4. Configure Firebase
 
-Configure your Firebase project settings in `src/firebase.js` according to your Firebase project configuration.
+Create a `.env` file in the root directory and add your Firebase configuration:
 
-Never upload private service account keys, passwords, or other sensitive credentials to GitHub.
+```env
+VITE_FIREBASE_API_KEY=your_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_auth_domain
+VITE_FIREBASE_PROJECT_ID=your_project_id
+VITE_FIREBASE_STORAGE_BUCKET=your_storage_bucket
+VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+VITE_FIREBASE_APP_ID=your_app_id
+```
+
+Make sure your `src/firebase.js` uses these environment variables.
+
+**Security Note:** Never upload private service account keys, passwords, or sensitive credentials to GitHub. Configure environment variables in Vercel for production deployment.
 
 ### 5. Start the development server
 
@@ -113,7 +133,7 @@ npm run dev
 
 Open the local URL displayed in your terminal to view the website.
 
-## Available Scripts
+## 📜 Available Scripts
 
 ```bash
 npm run dev       # Start development server
@@ -122,21 +142,34 @@ npm run preview   # Preview production build
 npm run lint      # Run ESLint
 ```
 
-## Future Improvements
+## ☁️ Deployment
+
+The project is deployed using **Vercel**.
+
+To deploy updates:
+
+1. Push your latest changes to GitHub.
+2. Make sure your GitHub repository is connected to Vercel.
+3. Vercel will automatically build and deploy the latest changes.
+
+**Production Website:** https://rahul-surgical-house-rjdo506ak-rupeshjaiswals-projects.vercel.app/
+
+## 🔮 Future Improvements
 
 - Shopping cart functionality
 - Online ordering system
 - Payment gateway integration
 - Advanced product search and filtering
-- Customer accounts
+- Customer account management
 - Order tracking
 - Improved inventory management
+- Customer reviews and ratings
 
-## Repository
+## 📦 Repository
 
-GitHub: https://github.com/rupeshjaiswal/rahul-surgical-house
+**GitHub:** [rahul-surgical-house](https://github.com/rupeshjaiswal/rahul-surgical-house)
 
-## Developer
+## 👨‍💻 Developer
 
 **Rupesh Jaiswal**
 
